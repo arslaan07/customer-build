@@ -1,0 +1,22 @@
+name: Customer Build
+
+on:
+    workflow_dispatch:
+        inputs:
+            os:
+                description: choose the operating system to build for
+                type: choice
+                options: 
+                    - windows
+                    - macos
+                    - linux
+                default: windows
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Set TARGET_OS environment variable
+              env:
+                  TARGET_OS: ${{ inputs.os }}
+              run: echo "TARGET_OS=${TARGET_OS}" $GITHUB_ENV
