@@ -14,9 +14,17 @@ on:
 
 jobs:
     build:
-        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                machine: 
+                    - windows-latest
+                    - macos-latest
+                    - ubuntu-latest
+        runs-on: ${{ matrix.machine }}
         steps:
-            - name: Set TARGET_OS environment variable
+            - name: Show machine
               env:
                   TARGET_OS: ${{ inputs.os }}
-              run: echo "Building for $TARGET_OS"
+              run: echo "Running on $RUNNER_OS, you picked $TARGET_OS"
+              shell: bash
+        
