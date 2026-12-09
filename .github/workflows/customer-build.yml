@@ -3,8 +3,12 @@ name: Customer Build
 on:
     workflow_dispatch:
         inputs:
+            sdk_version:
+                description: "LexActivator version eg: 3.48.4"
+                type: string
+                required: true
             os:
-                description: choose the operating system to build for
+                description: Choose the operating system to build for
                 type: choice
                 options: 
                     - windows
@@ -14,9 +18,19 @@ on:
 
 jobs:
     build:
-        runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || format('{0}-latest', inputs.os) }}
+        runs-on: >-
+            ${{ fromJSON('{
+            "windows": "windows-latest",
+            "macos": "macos-latest",
+            "linux": "ubuntu-latest"
+            }')[inputs.os] }}
         steps:
-            - name: Show machine
-              run: echo "Running on $RUNNER_OS"
+            - name: Get the repo files
+              uses: actions/checkout@v4
+
+            - name: Download LexActivator SDK
+              env:
+                SDK_VERSION: ${{ inputs.sdk_version }}
+              run: bash ci/languages/cpp/fetch-sdk.sh
               shell: bash
         
