@@ -19,4 +19,4 @@ jobs:
             - name: Set TARGET_OS environment variable
               env:
                   TARGET_OS: ${{ inputs.os }}
-              run: echo "TARGET_OS=${TARGET_OS}" $GITHUB_ENV
+              run: echo "Building for $TARGET_OS"
