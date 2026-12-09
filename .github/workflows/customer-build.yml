@@ -14,17 +14,9 @@ on:
 
 jobs:
     build:
-        strategy:
-            matrix:
-                machine: 
-                    - windows-latest
-                    - macos-latest
-                    - ubuntu-latest
-        runs-on: ${{ matrix.machine }}
+        runs-on: ${{ inputs.os == 'linux' && 'ubuntu-latest' || format('{0}-latest', inputs.os) }}
         steps:
             - name: Show machine
-              env:
-                  TARGET_OS: ${{ inputs.os }}
-              run: echo "Running on $RUNNER_OS, you picked $TARGET_OS"
+              run: echo "Running on $RUNNER_OS"
               shell: bash
         
