@@ -1,9 +1,9 @@
 #!usr/bin/env bash
 set -euo pipefail
 
-SRC_DIR="../test/hello"
-BUILD_DIR="../build"
-OUT_DIR="../out"
+SRC_DIR="test/hello"
+BUILD_DIR="build"
+OUT_DIR="out"
 
 echo "preparing the build..."
 cmake -S "$SRC_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release
