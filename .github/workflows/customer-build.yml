@@ -38,6 +38,12 @@ jobs:
               run: bash ci/languages/cpp/build.sh
               shell: bash
 
+            - name: Test run
+              run: |
+                  cd out
+                  ./lexhello
+              shell: bash
+
             - name: Upload Build Artifacts
               uses: actions/upload-artifact@v4
               with:
