@@ -33,4 +33,12 @@ jobs:
                 SDK_VERSION: ${{ inputs.sdk_version }}
               run: bash ci/languages/cpp/fetch-sdk.sh
               shell: bash
-        
+            
+            - name: Build Hello World
+              run: bash ci/languages/cpp/build.sh
+              shell: bash
+
+            - name: Upload Build Artifacts
+              uses: actions/upload-artifact@v4
+              with:
+                name: hello-world-${{ inputs.os }}
